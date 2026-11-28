@@ -143,18 +143,3 @@ document.getElementById('about-button').addEventListener('click',()=>document.ge
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();document.getElementById('search').focus();}if(e.key==='Escape')document.getElementById('detail-panel').classList.remove('open');});
 render();
 if(map.loaded())fitVisible();else map.once('load',fitVisible);
-
-
-function mountDetailDismiss(panel){
-  panel.insertAdjacentHTML('afterbegin','<button class="detail-dismiss" type="button" aria-label="收起地点详情" title="收起详情">⌄</button>');
-  panel.querySelector('.detail-dismiss').addEventListener('click',()=>panel.classList.remove('open'));
-}
-const showPhotoDetailBase=showPhotoDetail;
-showPhotoDetail=function(p){showPhotoDetailBase(p);mountDetailDismiss(document.getElementById('detail-panel'));};
-const showFoodDetailBase=showFoodDetail;
-showFoodDetail=function(p){showFoodDetailBase(p);mountDetailDismiss(document.getElementById('detail-panel'));};
-const mobileDetailPanel=document.getElementById('detail-panel');
-let detailTouchStart=null;
-mobileDetailPanel.addEventListener('touchstart',e=>{if(e.target.closest('.detail-photo')&&mobileDetailPanel.scrollTop===0)detailTouchStart=e.touches[0].clientY;},{passive:true});
-mobileDetailPanel.addEventListener('touchend',e=>{if(detailTouchStart!==null&&e.changedTouches[0].clientY-detailTouchStart>80)mobileDetailPanel.classList.remove('open');detailTouchStart=null;},{passive:true});
-mobileDetailPanel.addEventListener('touchcancel',()=>{detailTouchStart=null;},{passive:true});
