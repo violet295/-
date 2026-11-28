@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>南疆取景 · 摄影与风味地图</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="南疆取景首页"><span class="brand-mark">疆</span><span>南疆取景</span></a>
+    <div class="topbar-center"><span class="live-dot"></span> 摄影与风味地图 <span class="topbar-divider">/</span> 新疆·中国</div>
+    <div class="topbar-actions"><span class="edition">个人旅行手册 <span class="edition-dot"></span> 试点版 01</span><button class="icon-button" id="about-button" title="关于与资料说明" aria-label="关于与资料说明">i</button></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-head">
+        <div class="eyebrow">SOUTHERN XINJIANG · 01</div>
+        <h1>把南疆，<br><span>收入取景框。</span></h1>
+        <p>一张为慢旅行与摄影准备的地图。从帕米尔高原到塔克拉玛干边缘，先收藏值得停留的地方。</p>
+      </div>
+      <div class="search-wrap"><span class="search-symbol">⌕</span><input id="search" type="search" placeholder="搜索地点、地区或风味" autocomplete="off"><kbd>/</kbd></div>
+      <div class="filter-heading"><span>地图图层</span><button id="clear-filters" class="text-button">重置</button></div>
+      <div class="layer-switches">
+        <button class="layer-chip active" data-layer="photo"><span class="layer-symbol photo-symbol">◉</span><span>摄影机位</span><b id="photo-count">00</b></button>
+        <button class="layer-chip active" data-layer="food"><span class="layer-symbol food-symbol">✳</span><span>美食聚集地</span><b id="food-count">00</b></button>
+      </div>
+      <div class="filter-heading region-heading"><span>探索区域</span><span class="small-muted">南疆精选</span></div>
+      <div class="region-list" id="regions"></div>
+      <div class="result-heading"><div><span class="eyebrow">FIELD NOTES</span><h2>地图上的地方 <span id="result-count"></span></h2></div><button class="sort-button" id="sort-button" title="切换排序">⌄ <span>推荐</span></button></div>
+      <div class="place-list" id="place-list"></div>
+      <footer class="side-footer"><span>资料持续整理中</span><span>坐标为导航参考</span></footer>
+    </aside>
+    <section class="map-area" aria-label="南疆交互地图">
+      <div id="map"></div>
+      <div class="map-overlay map-label"><span class="map-label-dot"></span><div><strong>南疆</strong><small>新疆维吾尔自治区</small></div><span class="map-label-count" id="map-count">00 个地点</span></div>
+      <div class="map-overlay map-controls"><button id="locate-button" title="定位到全图" aria-label="定位到全图">⌖</button><span></span><button id="zoom-in" title="放大" aria-label="放大">＋</button><button id="zoom-out" title="缩小" aria-label="缩小">−</button></div>
+      <div class="map-legend"><span><i class="legend-photo"></i>摄影机位</span><span><i class="legend-food"></i>美食聚集地</span><span class="map-scale-note">道路与地名随比例尺细化</span></div>
+      <div class="map-status"><span class="status-pulse"></span>浏览地图 <span class="status-sep">·</span><span id="map-region-label">全部区域</span></div>
+    </section>
+    <aside class="detail-panel" id="detail-panel" aria-live="polite">
+      <div class="detail-empty"><div class="empty-icon">⌖</div><span class="eyebrow">A PLACE TO BEGIN</span><h2>选一个地方，<br>开始你的南疆。</h2><p>点击地图标记或左侧地点，查看机位、风味与出行笔记。</p><div class="empty-rule"></div><div class="quick-stats"><div><b id="detail-photo-count">00</b><span>摄影机位</span></div><div><b id="detail-food-count">00</b><span>风味聚集地</span></div><div><b>4</b><span>探索区域</span></div></div><div class="curator-note"><span class="note-icon">✳</span><span>为第一次前往南疆的人，整理一份可慢慢补充的私人地图。</span></div></div>
+    </aside>
+  </main>
+  <dialog id="about-dialog"><form method="dialog"><button class="dialog-close" aria-label="关闭">×</button><div class="eyebrow">ABOUT THIS MAP</div><h2>一份持续更新的个人旅行地图</h2><p>首版聚焦喀什、克州、阿克苏与和田周边。底图使用 OpenFreeMap 提供的 OpenStreetMap 矢量路网；缩放后道路、地名与街区按地图数据逐级呈现。地点坐标用于旅行参考，不保证对应入口或实时通行情况。</p><p>已确认的摄影样片会直接展示，并保留作者与许可入口；其余机位仅使用可公开核验的图库搜索，不以不相关图片填充。出行前请另行确认开放时间、预约、道路和天气。</p><p>餐饮店名为公开旅行笔记与地图检索后的初步线索，仍可能歇业、迁址或更换菜单，因此会明确标为“出发前核验”。</p><button class="dialog-ok">知道了</button></form></dialog>
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
