@@ -58,7 +58,7 @@ places.forEach(p=>{
   const popup=new maplibregl.Popup({offset:18,closeButton:true,closeOnClick:false}).setHTML(`<div class="popup-kicker">${p.area} · ${p.kind==='photo'?'摄影机位':'美食聚集地'}</div><div class="popup-name">${p.name}</div>`);
   // Keep the DOM marker pixel-aligned so fractional zooms cannot visibly
   // separate the icon from its geographic coordinate.
-  const marker=new maplibregl.Marker({element,anchor:'center',subpixelPositioning:false}).setLngLat([p.lng,p.lat]).setPopup(popup);
+  const marker=new maplibregl.Marker({element,anchor:'center',subpixelPositioning:true}).setLngLat([p.lng,p.lat]).setPopup(popup);
   element.addEventListener('click',()=>selectPlace(p.id,false));
   markers.set(p.id,marker);
 });
